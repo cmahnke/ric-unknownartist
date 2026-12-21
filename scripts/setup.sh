@@ -43,10 +43,9 @@ npx pngquant --ext .png --force static/images/logo.png
 # Generate OpenGraph previews
 TARGETFORMAT=webp ./themes/projektemacher-base/scripts/preview.sh
 
-# Language files
-mv i18n/de.toml i18n/ric-unknownartist.de.toml
-mv i18n/en.toml i18n/ric-unknownartist.en.toml
-cp -n themes/projektemacher-base/i18n/* i18n/
-python themes/projektemacher-base/scripts/merge-toml.py -d i18n/*.de.toml > i18n/de.toml
-python themes/projektemacher-base/scripts/merge-toml.py -d i18n/*.en.toml > i18n/en.toml
-#./themes/projektemacher-base/scripts/init/i18n.sh i18n
+# Language files: nothing to do here. The init loop above runs the theme's
+# init/i18n.sh (merge-i18n.py), which merges all theme i18n fragments
+# (including tags/*.toml in subdirectories) into themes/.../i18n/de.toml
+# and en.toml and deletes the fragments. Hugo loads those merged theme
+# files together with the tracked site i18n/de.toml and i18n/en.toml
+# (site-only keys), so no fragments must be copied into the site i18n/.
